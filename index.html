@@ -1,630 +1,168 @@
 <!doctype html>
-<html lang="en">
+<html lang="fa" dir="rtl">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <meta name="theme-color" content="#05080b" />
-  <meta name="description" content="ZEARO — a modern, intelligent business operating world is taking shape." />
-  <meta property="og:title" content="ZEARO | In Development" />
-  <meta property="og:description" content="A new business operating world is taking shape." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://zearo.ir/" />
-  <title>ZEARO | In Development</title>
-
-  <style>
-    :root{
-      --fg:#f4f7f8;
-      --muted:rgba(244,247,248,.66);
-      --soft:rgba(244,247,248,.46);
-    }
-
-    *{box-sizing:border-box}
-
-    html,body{
-      width:100%;
-      height:100%;
-      margin:0;
-    }
-
-    body{
-      overflow:hidden;
-      background:#05080b;
-      color:var(--fg);
-      font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
-      -webkit-font-smoothing:antialiased;
-      text-rendering:optimizeLegibility;
-    }
-
-    .stage{
-      position:fixed;
-      inset:0;
-      width:100vw;
-      height:100dvh;
-      isolation:isolate;
-      overflow:hidden;
-      background:#05080b;
-    }
-
-    .hero-video{
-      position:absolute;
-      inset:0;
-      z-index:-6;
-      width:100vw;
-      height:100%;
-      min-width:100%;
-      min-height:100%;
-      object-fit:cover;
-      object-position:center center;
-      filter:saturate(.72) contrast(1.08) brightness(.55);
-      transform:scale(1.025);
-    }
-
-    .veil{
-      position:absolute;
-      inset:0;
-      z-index:-5;
-      background:
-        radial-gradient(circle at 50% 45%, rgba(80,123,147,.08), transparent 33%),
-        radial-gradient(circle at 76% 47%, rgba(218,214,183,.12), transparent 18%),
-        linear-gradient(to bottom, rgba(2,5,8,.30), rgba(2,5,8,.05) 42%, rgba(2,5,8,.35) 100%);
-    }
-
-    .grid{
-      position:absolute;
-      inset:0;
-      z-index:-3;
-      pointer-events:none;
-      opacity:.18;
-      background:
-        linear-gradient(
-          90deg,
-          transparent 24.9%,
-          rgba(255,255,255,.08) 25%,
-          transparent 25.1%,
-          transparent 49.9%,
-          rgba(255,255,255,.08) 50%,
-          transparent 50.1%,
-          transparent 74.9%,
-          rgba(255,255,255,.08) 75%,
-          transparent 75.1%
-        );
-      mask-image:linear-gradient(to bottom,rgba(0,0,0,.7),transparent 82%);
-    }
-
-    .grain{
-      position:absolute;
-      inset:0;
-      z-index:-1;
-      opacity:.035;
-      pointer-events:none;
-      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.62'/%3E%3C/svg%3E");
-    }
-
-    .world{
-      position:absolute;
-      z-index:-2;
-      left:50%;
-      top:51%;
-      width:min(940px,80vw);
-      aspect-ratio:1;
-      transform:translate(-50%,-50%);
-      opacity:.76;
-      filter:
-        drop-shadow(0 0 62px rgba(155,210,236,.22))
-        drop-shadow(0 0 18px rgba(255,255,255,.05));
-      animation:float 12s ease-in-out infinite;
-    }
-
-    .world svg{
-      width:100%;
-      height:100%;
-      display:block;
-    }
-
-    .top{
-      position:absolute;
-      top:max(28px,env(safe-area-inset-top));
-      left:max(34px,env(safe-area-inset-left));
-      right:max(34px,env(safe-area-inset-right));
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:24px;
-      font-size:11px;
-      text-transform:uppercase;
-      letter-spacing:.20em;
-    }
-
-    .brand{
-      font-size:18px;
-      letter-spacing:.34em;
-      font-weight:500;
-    }
-
-    .status{
-      display:flex;
-      align-items:center;
-      gap:9px;
-      padding:9px 14px;
-      border:1px solid rgba(255,255,255,.14);
-      border-radius:999px;
-      background:rgba(4,8,12,.28);
-      backdrop-filter:blur(12px);
-      -webkit-backdrop-filter:blur(12px);
-      color:rgba(255,255,255,.76);
-      letter-spacing:.08em;
-      text-transform:none;
-    }
-
-    .dot{
-      width:6px;
-      height:6px;
-      border-radius:50%;
-      background:#dff4ff;
-      box-shadow:0 0 14px rgba(188,232,255,.9);
-    }
-
-    .center{
-      position:absolute;
-      inset:0;
-      display:grid;
-      place-items:center;
-      padding:116px 22px 96px;
-      text-align:center;
-    }
-
-    .hero{
-      width:min(920px,92vw);
-      display:flex;
-      flex-direction:column;
-      align-items:center;
-      animation:appear 1.2s cubic-bezier(.2,.72,.2,1) both;
-    }
-
-    h1{
-      margin:0;
-      max-width:900px;
-      font-size:clamp(36px,4.7vw,68px);
-      line-height:1.06;
-      font-weight:300;
-      letter-spacing:-.02em;
-      text-shadow:0 3px 32px rgba(0,0,0,.56);
-    }
-
-    .sub{
-      margin:26px 0 0;
-      font-size:clamp(11px,1.05vw,14px);
-      font-weight:500;
-      letter-spacing:.33em;
-      text-transform:uppercase;
-      color:rgba(255,255,255,.75);
-    }
-
-    .rule{
-      width:38px;
-      height:1px;
-      margin:28px 0 24px;
-      background:rgba(255,255,255,.56);
-    }
-
-    .desc{
-      margin:0;
-      max-width:760px;
-      font-size:clamp(13px,1.2vw,16px);
-      line-height:1.7;
-      letter-spacing:.04em;
-      color:var(--muted);
-    }
-
-    .actions{
-      margin-top:30px;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      gap:18px;
-      flex-wrap:wrap;
-    }
-
-    .primary,.secondary{
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      min-height:48px;
-      text-decoration:none;
-      color:var(--fg);
-      font-size:13px;
-      letter-spacing:.04em;
-    }
-
-    .primary{
-      min-width:184px;
-      gap:18px;
-      padding:0 20px;
-      border:1px solid rgba(196,231,248,.34);
-      border-radius:999px;
-      background:linear-gradient(
-        180deg,
-        rgba(146,205,234,.08),
-        rgba(12,18,24,.28)
-      );
-      box-shadow:
-        0 0 0 1px rgba(142,207,239,.05) inset,
-        0 0 18px rgba(113,194,236,.12),
-        0 0 30px rgba(113,194,236,.05);
-      backdrop-filter:blur(8px);
-      -webkit-backdrop-filter:blur(8px);
-    }
-
-    .secondary{
-      min-width:auto;
-      padding:0 4px;
-      color:rgba(255,255,255,.50);
-      border-bottom:1px solid rgba(255,255,255,.16);
-    }
-
-    .bottom{
-      position:absolute;
-      left:max(34px,env(safe-area-inset-left));
-      right:max(34px,env(safe-area-inset-right));
-      bottom:max(26px,env(safe-area-inset-bottom));
-      display:flex;
-      justify-content:space-between;
-      gap:20px;
-      font-size:10px;
-      letter-spacing:.18em;
-      text-transform:uppercase;
-      color:var(--soft);
-    }
-
-    @keyframes appear{
-      from{
-        opacity:0;
-        transform:translateY(18px);
-        filter:blur(5px);
-      }
-      to{
-        opacity:1;
-        transform:translateY(0);
-        filter:blur(0);
-      }
-    }
-
-    @keyframes float{
-      0%,100%{
-        transform:translate(-50%,-50%) scale(1);
-      }
-      50%{
-        transform:translate(-50%,-51.2%) scale(1.012);
-      }
-    }
-
-    @media(max-width:700px){
-      .top{
-        top:max(20px,env(safe-area-inset-top));
-        left:20px;
-        right:20px;
-      }
-
-      .brand{font-size:15px}
-
-      .status{
-        font-size:10px;
-        padding:8px 11px;
-      }
-
-      .center{
-        padding:100px 18px 86px;
-      }
-
-      .world{
-        width:125vw;
-        top:47%;
-        opacity:.56;
-      }
-
-      h1{
-        font-size:clamp(36px,10vw,54px);
-        line-height:1.02;
-      }
-
-      .sub{
-        font-size:10px;
-        line-height:1.8;
-        letter-spacing:.22em;
-      }
-
-      .desc{
-        max-width:330px;
-        font-size:12px;
-      }
-
-      .actions{
-        margin-top:24px;
-        gap:14px;
-      }
-
-      .primary{
-        min-width:170px;
-      }
-
-      .bottom{
-        left:20px;
-        right:20px;
-        bottom:max(18px,env(safe-area-inset-bottom));
-      }
-
-      .bottom .right{
-        display:none;
-      }
-    }
-
-    @media(prefers-reduced-motion:reduce){
-      .hero,.world{
-        animation:none;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0759a5">
+<title>ZEARO | پلتفرم هوشمند مدیریت و عملیات سازمان</title>
+<meta name="description" content="زیرو؛ پلتفرم یکپارچه عملیات سازمانی برای کنترل انبار، برنامه‌ریزی تولید و خرید، فاکتور، کاهش ریسک مالیاتی و تقویت آمادگی اعتباری.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://zearo.ir/">
+<link rel="alternate" hreflang="fa" href="https://zearo.ir/">
+<link rel="alternate" hreflang="en" href="https://zearo.ir/?lang=en">
+<link rel="alternate" hreflang="ar" href="https://zearo.ir/?lang=ar">
+<link rel="alternate" hreflang="x-default" href="https://zearo.ir/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ZEARO">
+<meta property="og:title" content="ZEARO | کنترل هوشمند عملیات سازمان">
+<meta property="og:description" content="از موجودی انبار تا تحویل سفارش؛ با دید عملیاتی، کنترل مالی و دستیار هوشمند برنامه‌ریزی.">
+<meta property="og:url" content="https://zearo.ir/">
+<meta property="og:image" content="https://zearo.ir/assets/zearo-logo-system.png">
+<link rel="icon" href="assets/zearo-logo-system.png">
+<style>
+:root{--navy:#102f46;--blue:#0865b8;--blue2:#0b78d0;--ink:#17384d;--muted:#607789;--line:#dce7ee;--pale:#f2f7fa;--white:#fff;--green:#16856c;--gold:#d8a84e;--shadow:0 18px 50px rgba(13,49,73,.09);--radius:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px}body{margin:0;color:var(--ink);font-family:Tahoma,"Segoe UI",Arial,sans-serif;background:#fff;line-height:1.9;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.wrap{width:min(1200px,calc(100% - 44px));margin:auto}.topbar{height:86px;position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border-bottom:1px solid rgba(20,57,79,.08)}.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}.logo{display:flex;align-items:center;min-width:150px}.logo img{width:150px;height:auto;object-fit:contain}.links{display:flex;align-items:center;gap:25px;font-size:14px;font-weight:700}.links a:hover{color:var(--blue)}.nav-actions{display:flex;align-items:center;gap:12px}.lang{border:1px solid var(--line);border-radius:30px;padding:5px;display:flex;gap:3px;background:#fff}.lang button{border:0;background:transparent;border-radius:22px;padding:5px 10px;color:var(--muted);cursor:pointer;font-size:12px}.lang button.active{background:var(--blue);color:#fff}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:11px;background:var(--blue);color:#fff;padding:12px 21px;font-weight:700;cursor:pointer;transition:.2s;box-shadow:0 8px 20px rgba(8,101,184,.16)}.btn:hover{background:#064f91;transform:translateY(-2px)}.btn.outline{background:#fff;color:var(--blue);border:1px solid #b9d5e8;box-shadow:none}.menu-btn{display:none;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;color:var(--ink)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#0d3048 0%,#075a9c 60%,#0875bd 100%);color:#fff;min-height:600px;display:flex;align-items:center}.hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.12);border-radius:50%;width:620px;height:620px;inset-inline-end:-180px;top:-240px}.hero:after{width:440px;height:440px;top:-150px;inset-inline-end:-90px}.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:55px;padding:82px 0}.eyebrow{font-size:12px;letter-spacing:1.7px;font-weight:700;color:#b9e2ff;text-transform:uppercase}.hero h1{font-size:clamp(38px,5.1vw,66px);line-height:1.35;margin:16px 0 20px;max-width:720px}.hero p{font-size:18px;color:#d9eaf5;max-width:650px;margin:0 0 27px}.hero-actions{display:flex;gap:13px;flex-wrap:wrap}.hero .btn{background:#fff;color:#07599c;box-shadow:none}.hero .btn.outline{color:#fff;background:transparent;border-color:rgba(255,255,255,.5)}.hero-note{font-size:12px!important;color:#c3d9e8!important;margin-top:18px!important}.visual-panel{border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.08);backdrop-filter:blur(10px);border-radius:26px;padding:24px;box-shadow:0 24px 70px rgba(0,0,0,.16)}.visual-head{display:flex;justify-content:space-between;align-items:center;color:#e5f4ff;font-size:13px;margin-bottom:17px}.live{display:inline-flex;align-items:center;gap:7px}.live:before{content:"";width:7px;height:7px;background:#67e1b4;border-radius:50%;box-shadow:0 0 12px #67e1b4}.warehouse{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;direction:ltr}.rack{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.17);border-radius:10px;padding:9px 7px;min-height:180px;display:flex;flex-direction:column;justify-content:space-between}.rack-label{font-size:10px;color:#d7eaf6;text-align:center}.shelf{height:30px;border-bottom:3px solid rgba(255,255,255,.62);display:flex;align-items:end;justify-content:center;gap:3px}.boxitem{height:19px;width:18px;border-radius:3px 3px 1px 1px;background:#80c8ed;box-shadow:inset 0 -4px rgba(0,0,0,.12)}.boxitem.warn{background:#e8bc66}.boxitem.ok{background:#68c6a9}.rack-foot{font-size:9px;color:#d9edf8;text-align:center}.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:17px;color:#d8eaf5;font-size:11px}.legend span:before{content:"";display:inline-block;width:7px;height:7px;border-radius:2px;background:#68c6a9;margin-inline-end:6px}.legend span:nth-child(2):before{background:#e8bc66}.legend span:nth-child(3):before{background:#80c8ed}
+.trust{border-bottom:1px solid var(--line);background:#fff}.trust-row{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:25px 0}.trust-item{display:flex;gap:12px;align-items:center;color:var(--muted);font-size:13px}.trust-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#eaf4fb;color:var(--blue);font-weight:900;font-size:18px;flex:none}.section{padding:88px 0}.section.soft{background:var(--pale)}.section-head{max-width:760px;margin-bottom:38px}.kicker{color:var(--blue);font-size:12px;font-weight:800;letter-spacing:1px}.section h2{font-size:clamp(28px,3.3vw,42px);line-height:1.45;margin:8px 0 14px;color:var(--navy)}.section-head p{margin:0;color:var(--muted);font-size:16px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature{background:#fff;border:1px solid var(--line);border-radius:18px;padding:25px;box-shadow:0 7px 25px rgba(12,48,70,.035)}.feature .symbol{width:46px;height:46px;border-radius:13px;background:#eaf4fb;color:var(--blue);display:grid;place-items:center;font-size:22px;font-weight:800;margin-bottom:16px}.feature h3{margin:0 0 9px;font-size:19px;color:var(--navy)}.feature p{margin:0;color:var(--muted);font-size:14px}.feature ul{margin:12px 0 0;padding-inline-start:18px;color:var(--muted);font-size:13px}.feature li{margin:3px 0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}.copy h2{font-size:clamp(27px,3.1vw,40px);line-height:1.5;margin:8px 0 16px}.copy p{color:var(--muted);margin:0 0 16px}.checks{display:grid;gap:11px;margin:22px 0}.check{display:flex;gap:10px;align-items:flex-start;font-size:14px}.check:before{content:"✓";display:grid;place-items:center;flex:none;width:23px;height:23px;border-radius:50%;background:#e4f5ef;color:#16856c;font-weight:900}
+.diagram{background:#fff;border:1px solid var(--line);border-radius:22px;padding:25px;box-shadow:var(--shadow)}.diagram-title{font-weight:800;color:var(--navy);margin-bottom:20px}.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:stretch}.step{position:relative;background:#eff6fb;border:1px solid #d7e8f3;border-radius:12px;padding:14px 8px;text-align:center;min-height:115px;display:flex;flex-direction:column;justify-content:center;gap:6px}.step strong{font-size:13px}.step small{font-size:10px;color:var(--muted);line-height:1.6}.step:not(:last-child):after{content:"←";position:absolute;inset-inline-start:-13px;top:38%;color:var(--blue);font-size:19px;font-weight:bold;z-index:2}.step-no{width:24px;height:24px;margin:auto;border-radius:50%;background:var(--blue);color:#fff;font-size:11px;display:grid;place-items:center}.diagram-foot{margin-top:16px;padding:12px 15px;background:#f7fafc;border-radius:10px;color:var(--muted);font-size:12px}
+.wms-layout{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}.mapbox{background:#0e3853;border-radius:22px;padding:22px;color:#fff;box-shadow:var(--shadow)}.map-top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:16px}.map-top strong{font-size:15px}.map-top span{font-size:11px;color:#c5dceb}.map-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;direction:ltr}.bin{min-height:100px;border:1px solid rgba(255,255,255,.2);border-radius:11px;padding:10px;background:rgba(255,255,255,.08);display:flex;flex-direction:column;justify-content:space-between}.bin b{font-size:13px}.bin span{font-size:10px;color:#d1e4f1}.bin em{font-size:10px;font-style:normal;align-self:flex-start;border-radius:20px;padding:2px 8px;background:#155f53;color:#c9f4e4}.bin.low em{background:#795622;color:#ffe4ae}.bin.empty em{background:#425c6d;color:#d7e5ed}.map-legend{display:flex;gap:13px;flex-wrap:wrap;font-size:10px;color:#c8dce9;margin-top:14px}
+.assistant{background:linear-gradient(135deg,#102f46,#075e9f);border-radius:24px;padding:30px;color:#fff;box-shadow:var(--shadow)}.assistant .kicker{color:#9ed6fa}.assistant h3{font-size:25px;margin:7px 0 12px}.assistant p{color:#d3e6f3;font-size:14px}.chat{background:#fff;border-radius:15px;padding:14px;color:var(--ink);margin-top:20px}.bubble{max-width:92%;background:#eef5fa;border-radius:12px;padding:12px 14px;font-size:12px;margin:7px 0}.bubble.answer{background:#e8f6f1;margin-inline-start:auto}.tag{display:inline-block;background:#dceefa;color:#07599c;padding:4px 9px;border-radius:20px;font-size:10px;margin:4px 3px}
+.risk-band{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.risk{border-inline-start:3px solid var(--blue);padding-inline-start:16px}.risk h3{font-size:17px;margin:0 0 6px}.risk p{font-size:13px;color:var(--muted);margin:0}.disclaimer{font-size:11px;color:#778b99;margin-top:16px}
+.cta{background:linear-gradient(110deg,#0d3048,#075b9c);color:#fff;padding:55px 0}.cta-row{display:flex;align-items:center;justify-content:space-between;gap:30px}.cta h2{font-size:30px;margin:0 0 8px}.cta p{color:#d4e6f2;margin:0}.cta .btn{background:#fff;color:#07599c;box-shadow:none}
+.form-area{display:grid;grid-template-columns:.75fr 1.25fr;gap:45px;align-items:start}.form-intro p{color:var(--muted)}.contact-list{display:grid;gap:10px;margin-top:22px;font-size:14px}.lead-form{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:var(--shadow)}.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:700;color:var(--ink)}.field input,.field select,.field textarea{width:100%;border:1px solid #cbdbe5;border-radius:9px;padding:11px 12px;background:#fbfdfe;color:var(--ink);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(8,101,184,.1)}.field textarea{min-height:115px;resize:vertical}.form-note{font-size:11px;color:#718694;margin:12px 0}.form-status{font-size:12px;color:var(--green);min-height:20px}
+footer{background:#102f46;color:#d5e4ed;padding:44px 0 20px}.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:35px}.footer-brand{font-size:23px;letter-spacing:3px;font-weight:800;color:#fff}.footer-grid p,.footer-grid a{font-size:13px;color:#c2d4df}.footer-grid h4{color:#fff;margin:0 0 10px}.footer-links{display:grid;gap:6px}.copyright{border-top:1px solid rgba(255,255,255,.13);padding-top:15px;margin-top:30px;font-size:11px;color:#9eb4c2;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+[dir=ltr] body{text-align:left}[dir=ltr] .hero-grid,[dir=ltr] .split,[dir=ltr] .wms-layout,[dir=ltr] .form-area{direction:ltr}[dir=ltr] .step:not(:last-child):after{content:"→"}[dir=rtl] .step:not(:last-child):after{content:"←"}
+@media(max-width:900px){.links{gap:13px;font-size:12px}.logo img{width:125px}.hero-grid{gap:28px}.trust-row{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:repeat(2,1fr)}.flow{grid-template-columns:repeat(5,1fr)}.form-area{grid-template-columns:1fr 1.3fr}}
+@media(max-width:700px){.topbar{height:72px}.wrap{width:min(100% - 30px,1200px)}.menu-btn{display:block}.links{display:none;position:absolute;top:71px;inset-inline:0;background:#fff;padding:18px 22px 24px;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch}.links.open{display:flex}.links a{padding:5px}.logo{min-width:0}.logo img{width:112px}.nav-actions{gap:7px}.nav-actions>.btn{display:none}.lang button{padding:4px 7px}.hero{min-height:0}.hero-grid{grid-template-columns:1fr;padding:62px 0 48px;gap:34px}.hero h1{font-size:37px}.hero p{font-size:15px}.visual-panel{padding:17px}.rack{min-height:145px}.section{padding:62px 0}.grid3{grid-template-columns:1fr}.split,.wms-layout{grid-template-columns:1fr;gap:25px}.flow{grid-template-columns:1fr;gap:8px}.step{min-height:0;flex-direction:row;justify-content:flex-start;text-align:start;padding:11px}.step-no{margin:0}.step:not(:last-child):after{content:"↓"!important;inset-inline-start:50%;top:auto;bottom:-17px;font-size:14px}.risk-band{grid-template-columns:1fr}.cta-row{display:grid}.form-area{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.footer-grid{grid-template-columns:1fr 1fr}.footer-grid>div:first-child{grid-column:1/-1}.trust-row{gap:14px}.trust-item{font-size:11px}.section h2{font-size:28px}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ZEARO","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://zearo.ir/","description":"Enterprise operations platform for warehouse visibility, production and purchasing planning, invoicing, financial controls and business intelligence.","offers":{"@type":"Offer","availability":"https://schema.org/PreOrder"},"publisher":{"@type":"Organization","name":"ZEARO","email":"ai@zearo.ir","url":"https://zearo.ir/"}}
+</script>
 </head>
-
 <body>
-  <main class="stage">
-
-    <video
-      class="hero-video"
-      autoplay
-      muted
-      loop
-      playsinline
-      preload="auto"
-      aria-hidden="true"
-    >
-      <source src="assets/zearo-coming-soon.mp4" type="video/mp4">
-    </video>
-
-    <div class="veil"></div>
-    <div class="grid"></div>
-
-    <div class="world" aria-hidden="true">
-      <svg viewBox="0 0 900 900" role="presentation">
-
-        <defs>
-          <radialGradient id="planetFill" cx="58%" cy="34%" r="68%">
-            <stop offset="0" stop-color="#e8f7ff" stop-opacity=".24"/>
-            <stop offset=".28" stop-color="#7baeca" stop-opacity=".14"/>
-            <stop offset=".62" stop-color="#19303d" stop-opacity=".24"/>
-            <stop offset="1" stop-color="#071018" stop-opacity=".02"/>
-          </radialGradient>
-
-          <linearGradient id="planetRim" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#eefbff" stop-opacity=".52"/>
-            <stop offset=".52" stop-color="#8cc7e4" stop-opacity=".20"/>
-            <stop offset="1" stop-color="#f2d6a0" stop-opacity=".16"/>
-          </linearGradient>
-
-          <filter id="softBlur">
-            <feGaussianBlur stdDeviation="16"/>
-          </filter>
-        </defs>
-
-        <circle
-          cx="450"
-          cy="450"
-          r="292"
-          fill="url(#planetFill)"
-          stroke="url(#planetRim)"
-          stroke-width="1.2"
-        />
-
-        <circle
-          cx="450"
-          cy="450"
-          r="276"
-          fill="none"
-          stroke="rgba(255,255,255,.06)"
-        />
-
-        <ellipse
-          cx="450"
-          cy="450"
-          rx="292"
-          ry="104"
-          fill="none"
-          stroke="#d8f1ff"
-          stroke-opacity=".10"
-        />
-
-        <ellipse
-          cx="450"
-          cy="450"
-          rx="292"
-          ry="188"
-          fill="none"
-          stroke="#d8f1ff"
-          stroke-opacity=".07"
-        />
-
-        <ellipse
-          cx="450"
-          cy="450"
-          rx="104"
-          ry="292"
-          fill="none"
-          stroke="#d8f1ff"
-          stroke-opacity=".08"
-        />
-
-        <ellipse
-          cx="450"
-          cy="450"
-          rx="188"
-          ry="292"
-          fill="none"
-          stroke="#d8f1ff"
-          stroke-opacity=".06"
-        />
-
-        <circle
-          cx="450"
-          cy="450"
-          r="344"
-          fill="none"
-          stroke="#d8f1ff"
-          stroke-opacity=".08"
-          stroke-dasharray="2 8"
-        />
-
-        <circle
-          cx="450"
-          cy="450"
-          r="380"
-          fill="none"
-          stroke="#d8f1ff"
-          stroke-opacity=".06"
-          stroke-dasharray="1 10"
-        />
-
-        <path
-          d="M205 520 C315 332 470 300 688 388"
-          fill="none"
-          stroke="#dff4ff"
-          stroke-opacity=".18"
-        />
-
-        <path
-          d="M248 355 C390 430 490 508 667 552"
-          fill="none"
-          stroke="#dff4ff"
-          stroke-opacity=".14"
-        />
-
-        <path
-          d="M320 648 C390 510 510 390 640 266"
-          fill="none"
-          stroke="#dff4ff"
-          stroke-opacity=".12"
-        />
-
-        <g fill="#e9f8ff">
-          <circle cx="271" cy="398" r="3.2"/>
-          <circle cx="352" cy="342" r="2.6"/>
-          <circle cx="452" cy="332" r="3.4"/>
-          <circle cx="548" cy="365" r="2.5"/>
-          <circle cx="633" cy="409" r="3.1"/>
-          <circle cx="572" cy="522" r="2.8"/>
-          <circle cx="404" cy="545" r="2.7"/>
-          <circle cx="318" cy="505" r="2.3"/>
-        </g>
-
-        <ellipse
-          cx="535"
-          cy="360"
-          rx="115"
-          ry="70"
-          fill="#ffffff"
-          opacity=".08"
-          filter="url(#softBlur)"
-        />
-
-        <ellipse
-          cx="430"
-          cy="520"
-          rx="160"
-          ry="96"
-          fill="#7fc5e6"
-          opacity=".05"
-          filter="url(#softBlur)"
-        />
-
-        <ellipse
-          cx="450"
-          cy="455"
-          rx="215"
-          ry="150"
-          fill="#9fdcff"
-          opacity=".045"
-          filter="url(#softBlur)"
-        />
-
-        <ellipse
-          cx="450"
-          cy="450"
-          rx="245"
-          ry="245"
-          fill="none"
-          stroke="#cfeeff"
-          stroke-opacity=".045"
-        />
-
-      </svg>
-    </div>
-
-    <div class="grain"></div>
-
-    <header class="top">
-      <div class="brand">ZEARO</div>
-
-      <div class="status">
-        <span class="dot"></span>
-        <span>In development</span>
-      </div>
-    </header>
-
-    <section class="center" aria-label="ZEARO pre-launch">
-      <div class="hero">
-
-        <h1>
-          A new business<br>
-          operating world is taking shape.
-        </h1>
-
-        <p class="sub">
-          Modern. Intelligent. In motion.
-        </p>
-
-        <div class="rule"></div>
-
-        <p class="desc">
-          Built around clarity, control, and connected business intelligence.
-        </p>
-
-        <div class="actions">
-
-          <span class="primary">
-            Explore ZEARO
-            <span aria-hidden="true">→</span>
-          </span>
-
-          <span class="secondary">
-            Product launch soon
-          </span>
-
-        </div>
-      </div>
-    </section>
-
-    <footer class="bottom">
-      <div>zearo.ir</div>
-
-      <div class="right">
-        Building the operating layer for modern business
-      </div>
-    </footer>
-
-  </main>
-
-  <script>
-    const video = document.querySelector('.hero-video');
-
-    const start = () => {
-      video.play().catch(() => {});
-    };
-
-    start();
-
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden) start();
-    });
-  </script>
-
-</body>
-</html>
+<header class="topbar"><div class="wrap nav">
+<a class="logo" href="#home" aria-label="ZEARO"><img src="assets/zearo-logo-system.png" alt="ZEARO"></a>
+<nav class="links" id="navlinks"><a href="#products" data-t="nav_products">محصولات</a><a href="#solutions" data-t="nav_solutions">راهکارها</a><a href="#wms" data-t="nav_wms">مدیریت انبار</a><a href="#process" data-t="nav_process">فرایند تولید</a><a href="#about" data-t="nav_about">درباره زیرو</a><a href="#contact" data-t="nav_contact">درخواست مشاوره</a></nav>
+<div class="nav-actions"><div class="lang" aria-label="Language"><button type="button" data-lang="fa" class="active">فا</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="ar">عر</button></div><a class="btn" href="#contact" data-t="nav_cta">درخواست جلسه</a><button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button></div>
+</div></header>
+<main id="home">
+<section class="hero"><div class="wrap hero-grid">
+<div><div class="eyebrow" data-t="hero_eyebrow">ZEARO / ENTERPRISE OPERATIONS PLATFORM</div><h1 data-t="hero_title">از موجودی انبار تا تحویل سفارش؛ همه‌چیز زیر دید شماست.</h1><p data-t="hero_desc">زیرو به سازمان کمک می‌کند عملیات انبار، تولید، خرید و کنترل مالی را به یک جریان قابل‌پیگیری تبدیل کند؛ با دستیار هوشمند برای تصمیم‌سازی سریع‌تر.</p><div class="hero-actions"><a class="btn" href="#contact" data-t="hero_cta">نیاز سازمانتان را بررسی کنیم</a><a class="btn outline" href="#solutions" data-t="hero_more">مشاهده راهکارها</a></div><p class="hero-note" data-t="hero_note">قابلیت‌ها بر اساس نیاز و فرایند واقعی هر سازمان ارزیابی و پیکربندی می‌شوند.</p></div>
+<div class="visual-panel"><div class="visual-head"><strong data-t="warehouse_title">نمای تصویری انبار</strong><span class="live" data-t="warehouse_live">نمونه نمای عملیاتی</span></div><div class="warehouse">
+<div class="rack"><span class="rack-label">A-01</span><div class="shelf"><i class="boxitem ok"></i><i class="boxitem ok"></i><i class="boxitem"></i></div><div class="shelf"><i class="boxitem"></i><i class="boxitem ok"></i></div><span class="rack-foot" data-t="rack_stock">موجودی قابل برداشت</span></div>
+<div class="rack"><span class="rack-label">A-02</span><div class="shelf"><i class="boxitem warn"></i><i class="boxitem warn"></i></div><div class="shelf"><i class="boxitem"></i><i class="boxitem"></i><i class="boxitem"></i></div><span class="rack-foot" data-t="rack_reorder">نیازمند بررسی</span></div>
+<div class="rack"><span class="rack-label">B-01</span><div class="shelf"><i class="boxitem ok"></i><i class="boxitem"></i><i class="boxitem ok"></i></div><div class="shelf"><i class="boxitem ok"></i><i class="boxitem ok"></i></div><span class="rack-foot" data-t="rack_reserved">رزرو سفارش</span></div>
+<div class="rack"><span class="rack-label">B-02</span><div class="shelf"><i class="boxitem"></i><i class="boxitem"></i></div><div class="shelf"><i class="boxitem warn"></i></div><span class="rack-foot" data-t="rack_check">کنترل چیدمان</span></div>
+</div><div class="legend"><span data-t="legend_available">موجود</span><span data-t="legend_attention">نیازمند اقدام</span><span data-t="legend_order">مرتبط با سفارش</span></div></div>
+</div></section>
+<div class="trust"><div class="wrap trust-row"><div class="trust-item"><span class="trust-icon">⌖</span><span data-t="trust1">دید لحظه‌ای از وضعیت عملیات</span></div><div class="trust-item"><span class="trust-icon">⇄</span><span data-t="trust2">اتصال فرایندها به یکدیگر</span></div><div class="trust-item"><span class="trust-icon">✓</span><span data-t="trust3">کنترل و ردپای قابل‌پیگیری</span></div><div class="trust-item"><span class="trust-icon">✧</span><span data-t="trust4">دستیار هوشمند تصمیم‌یار</span></div></div></div>
+<section class="section" id="solutions"><div class="wrap"><div class="section-head"><span class="kicker" data-t="sol_kicker">راهکارهای عملیاتی</span><h2 data-t="sol_title">مسئله را از کف عملیات حل کنید؛ نه فقط از روی گزارش.</h2><p data-t="sol_desc">زیرو اطلاعات پراکنده را به تصویر روشن‌تری از کار روزانه تبدیل می‌کند؛ تا مدیر، انباردار، برنامه‌ریز و واحد مالی بر مبنای یک جریان مشترک تصمیم بگیرند.</p></div>
+<div class="grid3">
+<article class="feature"><div class="symbol">▦</div><h3 data-t="sol1_title">انبارداری دیداری و مکان‌محور</h3><p data-t="sol1_desc">انباردار با ورود به محیط، نقشه قفسه‌ها، راهروها، موقعیت کالا، ظرفیت و وضعیت موجودی را به‌صورت تصویری می‌بیند؛ نه اینکه برای پیدا کردن کالا میان فهرست‌ها جست‌وجو کند.</p><ul><li data-t="sol1_b1">موقعیت‌یابی کالا و نمایش خانه‌های خالی یا اشغال‌شده</li><li data-t="sol1_b2">تفکیک موجودی آزاد، رزروشده، قرنطینه و نیازمند شمارش</li><li data-t="sol1_b3">راهنمای مسیر برداشت و جانمایی بر اساس قواعد مصوب</li></ul></article>
+<article class="feature"><div class="symbol">▤</div><h3 data-t="sol2_title">فاکتورساز و کنترل اسناد فروش</h3><p data-t="sol2_desc">صدور پیش‌فاکتور و فاکتور را به اطلاعات مشتری، کالا، قیمت، سفارش و سوابق مرتبط کنید؛ کنترل‌های قبل از ثبت، خطاهای تکراری و مغایرت‌های قابل پیشگیری را کاهش می‌دهند.</p><ul><li data-t="sol2_b1">تبدیل سفارش تأییدشده به پیش‌فاکتور و فاکتور</li><li data-t="sol2_b2">کنترل فیلدهای الزامی و مغایرت‌های اطلاعاتی</li><li data-t="sol2_b3">ردیابی وضعیت سند از پیش‌نویس تا تأیید و ارسال</li></ul></article>
+<article class="feature"><div class="symbol">◎</div><h3 data-t="sol3_title">کنترل ریسک مالیاتی و مالی</h3><p data-t="sol3_desc">پیش از تبدیل اختلاف‌های کوچک به پرونده‌های پرهزینه، فروش، خرید، اسناد پشتیبان، گردش حساب و وضعیت ثبت را کنار هم بررسی کنید و موارد نیازمند رسیدگی را زودتر ببینید.</p><ul><li data-t="sol3_b1">هشدار درباره اسناد ناقص یا اطلاعات ناسازگار</li><li data-t="sol3_b2">فهرست مغایرت‌های فروش، خرید و پرداخت</li><li data-t="sol3_b3">آماده‌سازی مستندات و مسیر پیگیری اصلاح</li></ul></article>
+<article class="feature"><div class="symbol">↗</div><h3 data-t="sol4_title">آمادگی اعتباری و پرونده تسهیلات</h3><p data-t="sol4_desc">تصویر منظم‌تری از فروش، مطالبات، بدهی‌ها، جریان نقد و اسناد مالی بسازید تا آماده‌سازی پرونده اعتباری و پاسخ‌گویی به درخواست‌های بانک با اتکا به اطلاعات قابل ردیابی انجام شود.</p><ul><li data-t="sol4_b1">گردآوری شاخص‌ها و مدارک موردنیاز پرونده</li><li data-t="sol4_b2">نمایش روند مطالبات، تعهدات و جریان وجوه</li><li data-t="sol4_b3">شناسایی نواقص اطلاعاتی پیش از ارائه پرونده</li></ul></article>
+<article class="feature"><div class="symbol">◷</div><h3 data-t="sol5_title">تداوم کار حسابداری و کنترل داخلی</h3><p data-t="sol5_desc">فرایندها و سوابق کاری را از افراد جدا کنید. با گردش‌کار روشن، چک‌لیست، مسئول جایگزین و تاریخچه اقدامات، غیبت یک کارمند نباید کل عملیات حسابداری را متوقف کند.</p><ul><li data-t="sol5_b1">تقویم وظایف و پیگیری سررسیدها</li><li data-t="sol5_b2">ثبت وضعیت کار، مسئول و مستندات</li><li data-t="sol5_b3">تحویل کار و ادامه فرایند توسط جانشین مجاز</li></ul></article>
+<article class="feature"><div class="symbol">⌘</div><h3 data-t="sol6_title">استقرار متناسب با سازمان</h3><p data-t="sol6_desc">سامانه بر اساس ساختار، نقش‌ها، گردش کار و داده‌های واقعی سازمان پیکربندی می‌شود؛ با امکان همراهی تیم اجرایی و دستیار هوشمند برای راهنمایی کاربران و برنامه‌ریزی.</p><ul><li data-t="sol6_b1">شناخت فرایند و طراحی نقشه استقرار</li><li data-t="sol6_b2">تعریف نقش‌ها، کنترل‌ها و نقاط تأیید</li><li data-t="sol6_b3">آموزش، ارزیابی و توسعه مرحله‌ای</li></ul></article>
+</div></div></section>
+<section class="section soft" id="process"><div class="wrap split"><div class="copy"><span class="kicker" data-t="process_kicker">کنترل تولید و سفارش</span><h2 data-t="process_title">از لحظه دریافت سفارش تا تحویل؛ مسیر کار قابل مشاهده و پیگیری است.</h2><p data-t="process_desc">سفارش مشتری به نقطه شروع یک جریان هماهنگ تبدیل می‌شود. وضعیت مواد، ظرفیت، برنامه تولید، کنترل کیفیت و ارسال در مراحل مرتبط دیده می‌شوند تا تأخیر یا کمبود، پیش از تبدیل‌شدن به بحران مشخص شود.</p><div class="checks"><div class="check" data-t="process_c1">بررسی موجودی مواد و کالاهای موردنیاز سفارش</div><div class="check" data-t="process_c2">برنامه‌ریزی تولید و خرید بر اساس کسری و ظرفیت</div><div class="check" data-t="process_c3">پیگیری ساخت، کنترل کیفیت، بسته‌بندی و ارسال</div><div class="check" data-t="process_c4">نمایش وضعیت سفارش و نقاط نیازمند تصمیم</div></div><a class="btn" href="#contact" data-t="process_cta">بررسی فرایند تولید سازمان</a></div>
+<div class="diagram"><div class="diagram-title" data-t="diagram_title">نقشه نمونه جریان سفارش تا تحویل</div><div class="flow">
+<div class="step"><span class="step-no">۱</span><strong data-t="step1">دریافت سفارش</strong><small data-t="step1s">ثبت نیاز و موعد تحویل</small></div>
+<div class="step"><span class="step-no">۲</span><strong data-t="step2">کنترل موجودی</strong><small data-t="step2s">مواد، قطعات و کالای آماده</small></div>
+<div class="step"><span class="step-no">۳</span><strong data-t="step3">برنامه‌ریزی</strong><small data-t="step3s">تولید، خرید و ظرفیت</small></div>
+<div class="step"><span class="step-no">۴</span><strong data-t="step4">ساخت و کنترل</strong><small data-t="step4s">پیشرفت و کیفیت</small></div>
+<div class="step"><span class="step-no">۵</span><strong data-t="step5">تحویل</strong><small data-t="step5s">بسته‌بندی و ارسال</small></div></div><div class="diagram-foot" data-t="diagram_note">در هر مرحله، مسئول، زمان، وضعیت، مدارک و علت توقف قابل تعریف و پیگیری است. جزئیات گردش کار در مرحله تحلیل سازمان نهایی می‌شود.</div></div>
+</div></section>
+<section class="section" id="wms"><div class="wrap wms-layout"><div><span class="kicker" data-t="wms_kicker">WMS / مدیریت انبار</span><div class="copy"><h2 data-t="wms_title">انباردار لازم نیست انبار را حفظ باشد؛ سیستم باید انبار را به او نشان دهد.</h2><p data-t="wms_desc">در نمای دیداری انبار، موقعیت هر کالا و وضعیت هر خانه با رنگ و نشانه مشخص می‌شود. کاربر می‌تواند از نمای کلی به راهرو، قفسه و محل نگهداری برسد و بداند کالای درخواستی کجا قرار دارد و آیا موجودی قابل تخصیص است.</p><div class="checks"><div class="check" data-t="wms_c1">جست‌وجوی کالا و نمایش موقعیت دقیق نگهداری</div><div class="check" data-t="wms_c2">نمایش ظرفیت، خانه خالی، موجودی و هشدار کمبود</div><div class="check" data-t="wms_c3">کنترل دریافت، جابه‌جایی، برداشت و شمارش</div><div class="check" data-t="wms_c4">قابل تنظیم برای چیدمان و قواعد هر انبار</div></div><a href="#contact" class="btn" data-t="wms_cta">درخواست ارزیابی انبار</a></div></div>
+<div class="mapbox"><div class="map-top"><strong data-t="map_title">نقشه نمونه موقعیت کالا</strong><span data-t="map_sub">راهرو A و B · قفسه‌بندی نمونه</span></div><div class="map-grid">
+<div class="bin"><b>A-01-01</b><span data-t="bin1">کالای موجود · ۲۴ واحد</span><em data-t="bin_available">موجود</em></div><div class="bin low"><b>A-01-02</b><span data-t="bin2">زیر نقطه سفارش</span><em data-t="bin_low">هشدار</em></div><div class="bin"><b>A-02-01</b><span data-t="bin3">رزرو سفارش · ۸ واحد</span><em data-t="bin_reserved">رزروشده</em></div><div class="bin empty"><b>B-01-01</b><span data-t="bin4">موقعیت خالی</span><em data-t="bin_empty">خالی</em></div><div class="bin"><b>B-01-02</b><span data-t="bin5">کالای قابل برداشت</span><em data-t="bin_available">موجود</em></div><div class="bin low"><b>B-02-01</b><span data-t="bin6">نیازمند شمارش</span><em data-t="bin_count">شمارش</em></div></div><div class="map-legend"><span data-t="map_legend1">سبز: موجود</span><span data-t="map_legend2">طلایی: نیازمند اقدام</span><span data-t="map_legend3">خاکستری: خالی</span></div></div></div></section>
+<section class="section soft" id="assistant"><div class="wrap split"><div class="assistant"><span class="kicker" data-t="ai_kicker">ZEE / دستیار هوشمند</span><h3 data-t="ai_title">از داده عملیاتی تا پیشنهاد اقدام بعدی</h3><p data-t="ai_desc">دستیار هوشمند می‌تواند با دسترسی‌های تعریف‌شده، وضعیت سفارش، موجودی و نیاز خرید را تحلیل کند و پیشنهاد قابل بررسی ارائه دهد؛ تصمیم و تأیید نهایی طبق مجوزها و قواعد سازمان انجام می‌شود.</p><div class="chat"><div class="bubble" data-t="chat_q">برای سفارش ۴۸۲، آیا همه اقلام در انبار موجود است؟</div><div class="bubble answer" data-t="chat_a">دو قلم موجودی کافی دارند؛ یک قلم ۱۸ واحد کسری دارد. پیشنهاد: بررسی موجودی قابل انتقال و سپس تهیه درخواست خرید برای کسری تأییدشده.</div><span class="tag" data-t="tag_stock">کنترل موجودی</span><span class="tag" data-t="tag_plan">پیشنهاد برنامه‌ریزی</span><span class="tag" data-t="tag_approval">نیازمند تأیید کاربر</span></div></div><div class="copy"><span class="kicker" data-t="ai_side_kicker">دستیار برنامه‌ریزی خرید</span><h2 data-t="ai_side_title">قبل از توقف تولید، کسری مواد را ببینید.</h2><p data-t="ai_side_desc">دستیار برنامه‌ریزی می‌تواند سفارش‌های باز، موجودی قابل استفاده، حداقل موجودی، زمان تأمین و برنامه تولید را کنار هم بگذارد و اقلام نیازمند خرید را اولویت‌بندی کند.</p><div class="checks"><div class="check" data-t="ai_c1">شناسایی اقلام کسری برای سفارش یا برنامه تولید</div><div class="check" data-t="ai_c2">پیشنهاد مقدار و اولویت خرید بر اساس داده‌های موجود</div><div class="check" data-t="ai_c3">نمایش فرض‌ها و دلایل هر پیشنهاد</div><div class="check" data-t="ai_c4">ایجاد درخواست خرید فقط پس از تأیید مجاز</div></div><p class="disclaimer" data-t="ai_disclaimer">پیشنهاد هوشمند جایگزین کنترل انسانی، مجوز خرید یا تأیید مالی نیست.</p></div></div></section>
+<section class="section" id="products"><div class="wrap"><div class="section-head"><span class="kicker" data-t="risk_kicker">کنترل مالی و تاب‌آوری سازمان</span><h2 data-t="risk_title">ریسک‌ها را زودتر ببینید؛ وابستگی عملیات به حافظه افراد را کمتر کنید.</h2><p data-t="risk_desc">زیرو با ایجاد نظم در داده، سند و گردش کار، به تیم کمک می‌کند خطاها و نواقص قابل پیشگیری را پیش از موعد رسیدگی شناسایی کند.</p></div><div class="risk-band">
+<div class="risk"><h3 data-t="risk1_title">کاهش ریسک جرائم و مغایرت‌های مالیاتی</h3><p data-t="risk1_desc">کنترل اسناد فروش و خرید، اطلاعات ناقص، مغایرت مبالغ و مدارک پشتیبان؛ برای اینکه موارد نیازمند بررسی پیش از ارسال یا رسیدگی مشخص شوند.</p></div>
+<div class="risk"><h3 data-t="risk2_title">تداوم عملیات با غیبت کارکنان</h3><p data-t="risk2_desc">وظایف، موعدها، سوابق و مدارک در گردش کار ثبت می‌شوند؛ همکار جایگزین مجاز می‌تواند کار را از آخرین وضعیت مستند ادامه دهد.</p></div>
+<div class="risk"><h3 data-t="risk3_title">آمادگی بهتر برای اعتبار و تسهیلات</h3><p data-t="risk3_desc">گزارش منظم از فروش، مطالبات، بدهی‌ها و جریان نقد به آماده‌سازی مستندات و شفافیت اطلاعات پرونده اعتباری کمک می‌کند.</p></div></div><p class="disclaimer" data-t="risk_disclaimer">زیرو ابزار کنترل و آماده‌سازی اطلاعات است؛ کاهش قطعی جرائم مالیاتی، تأیید اعتبار یا دریافت تسهیلات را تضمین نمی‌کند. نتیجه به کیفیت داده‌ها، مقررات جاری و ارزیابی مراجع ذی‌صلاح وابسته است.</p></div></section>
+<section class="section soft" id="about"><div class="wrap split"><div class="copy"><span class="kicker" data-t="deploy_kicker">استقرار و توسعه</span><h2 data-t="deploy_title">از شناخت فرایند تا استقرار؛ متناسب با واقعیت کسب‌وکار شما.</h2><p data-t="deploy_desc">راه‌اندازی مؤثر با شناخت گردش کار، ساختار انبار، نقش‌ها، اسناد و نقاط کنترل آغاز می‌شود. زیرو می‌تواند با همراهی تیم استقرار یا با راهنمایی مرحله‌ای دستیار هوشمند، متناسب با دامنه توافق‌شده پیکربندی شود.</p><div class="checks"><div class="check" data-t="deploy_c1">ارزیابی فرایندها و تعیین محدوده استقرار</div><div class="check" data-t="deploy_c2">پیکربندی نقش‌ها، فرم‌ها و گردش‌کارها</div><div class="check" data-t="deploy_c3">آموزش کاربران و اجرای سناریوهای پذیرش</div><div class="check" data-t="deploy_c4">تحویل مرحله‌ای و بهبود بر اساس بازخورد واقعی</div></div></div><div class="diagram"><div class="diagram-title" data-t="deploy_steps_title">مسیر پیشنهادی همکاری</div><div class="checks"><div class="check" data-t="deploy_s1">جلسه شناخت و ثبت مسئله‌های اولویت‌دار</div><div class="check" data-t="deploy_s2">نمایش سناریو بر اساس فرایند واقعی سازمان</div><div class="check" data-t="deploy_s3">توافق بر محدوده، مسئولیت‌ها و برنامه استقرار</div><div class="check" data-t="deploy_s4">پیکربندی، آموزش و ارزیابی پذیرش</div></div><a href="#contact" class="btn" data-t="deploy_cta">شروع ارزیابی نیاز سازمان</a></div></div></section>
+<section class="cta"><div class="wrap cta-row"><div><h2 data-t="cta_title">مسئله عملیاتی شما چیست؟</h2><p data-t="cta_desc">به‌جای یک دموی عمومی، سناریوی متناسب با فرایند سازمانتان را بررسی کنیم.</p></div><a class="btn" href="#contact" data-t="cta_btn">ثبت درخواست بررسی</a></div></section>
+<section class="section" id="contact"><div class="wrap form-area"><div class="form-intro"><span class="kicker" data-t="form_kicker">درخواست جلسه و ارزیابی</span><h2 data-t="form_title">از مسئله سازمانتان بگویید.</h2><p data-t="form_desc">اطلاعات اولیه را ثبت کنید تا برای شناخت نیاز، دامنه راهکار و سناریوی مناسب با شما تماس بگیریم. اطلاعات این فرم فقط برای پیگیری درخواست استفاده می‌شود.</p><div class="contact-list"><span>✉ ai@zearo.ir</span><span data-t="contact_note">پاسخ‌گویی پس از بررسی درخواست</span></div></div>
+<form class="lead-form" id="leadForm">
+<div class="fields">
+<div class="field"><label for="fullname" data-t="f_name">نام و نام خانوادگی *</label><input id="fullname" name="fullname" required autocomplete="name"></div>
+<div class="field"><label for="company" data-t="f_company">نام سازمان *</label><input id="company" name="company" required autocomplete="organization"></div>
+<div class="field"><label for="email" data-t="f_email">ایمیل کاری *</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+<div class="field"><label for="phone" data-t="f_phone">شماره تماس *</label><input id="phone" name="phone" type="tel" required autocomplete="tel"></div>
+<div class="field full"><label for="area" data-t="f_area">حوزه موردنظر</label><select id="area" name="area"><option value="" data-t="f_choose">انتخاب کنید</option><option value="WMS" data-t="f_wms">مدیریت انبار و WMS</option><option value="Production" data-t="f_production">تولید و کنترل سفارش</option><option value="Purchasing" data-t="f_purchase">برنامه‌ریزی خرید و تأمین</option><option value="Invoicing" data-t="f_invoice">فاکتورساز و اسناد فروش</option><option value="Tax" data-t="f_tax">کنترل ریسک مالیاتی و مالی</option><option value="Credit" data-t="f_credit">آمادگی اعتباری و تسهیلات</option><option value="Deployment" data-t="f_deploy">استقرار و یکپارچه‌سازی</option><option value="Other" data-t="f_other">سایر موارد</option></select></div>
+<div class="field full"><label for="need" data-t="f_need">شرح مسئله یا نیاز سازمان</label><textarea id="need" name="need" placeholder="چه فرایندی را می‌خواهید کنترل یا بهبود دهید؟"></textarea></div>
+<div class="field full"><label for="consent"><input id="consent" type="checkbox" required style="width:auto" name="consent"> <span data-t="f_consent">با استفاده از اطلاعات فوق برای پیگیری این درخواست موافقم.</span></label></div>
+</div><p class="form-note" data-t="form_delivery_note">با ارسال فرم، برنامه ایمیل شما برای ارسال درخواست به ai@zearo.ir باز می‌شود؛ ارسال نهایی پس از تأیید شما انجام خواهد شد.</p><button class="btn" type="submit" data-t="f_submit">آماده‌سازی درخواست</button><div class="form-status" id="formStatus" aria-live="polite"></div>
+</form></div></section>
+</main>
+<footer><div class="wrap"><div class="footer-grid"><div><div class="footer-brand">ZEARO</div><p data-t="footer_desc">پلتفرم هوشمند عملیات سازمانی؛ برای دید بهتر، کنترل دقیق‌تر و تصمیم‌گیری متصل.</p></div><div><h4 data-t="footer_products">راهکارها</h4><div class="footer-links"><a href="#wms" data-t="nav_wms">مدیریت انبار</a><a href="#process" data-t="nav_process">فرایند تولید</a><a href="#products" data-t="risk1_title">کنترل مالی و مالیاتی</a></div></div><div><h4 data-t="footer_contact">ارتباط با زیرو</h4><div class="footer-links"><a href="mailto:ai@zearo.ir">ai@zearo.ir</a><a href="#contact" data-t="nav_cta">درخواست جلسه</a></div></div></div><div class="copyright"><span>© <span id="year"></span> ZEARO. <span data-t="copyright">تمام حقوق محفوظ است.</span></span><span data-t="footer_tag">عملیات روشن‌تر. تصمیم‌های مطمئن‌تر.</span></div></div></footer>
+<script>
+const translations={
+fa:{
+nav_products:"محصولات",nav_solutions:"راهکارها",nav_wms:"مدیریت انبار",nav_process:"فرایند تولید",nav_about:"درباره زیرو",nav_contact:"درخواست مشاوره",nav_cta:"درخواست جلسه",
+hero_eyebrow:"ZEARO / پلتفرم عملیات سازمانی",hero_title:"از موجودی انبار تا تحویل سفارش؛ همه‌چیز زیر دید شماست.",hero_desc:"زیرو به سازمان کمک می‌کند عملیات انبار، تولید، خرید و کنترل مالی را به یک جریان قابل‌پیگیری تبدیل کند؛ با دستیار هوشمند برای تصمیم‌سازی سریع‌تر.",hero_cta:"نیاز سازمانتان را بررسی کنیم",hero_more:"مشاهده راهکارها",hero_note:"قابلیت‌ها بر اساس نیاز و فرایند واقعی هر سازمان ارزیابی و پیکربندی می‌شوند.",
+warehouse_title:"نمای تصویری انبار",warehouse_live:"نمونه نمای عملیاتی",rack_stock:"موجودی قابل برداشت",rack_reorder:"نیازمند بررسی",rack_reserved:"رزرو سفارش",rack_check:"کنترل چیدمان",legend_available:"موجود",legend_attention:"نیازمند اقدام",legend_order:"مرتبط با سفارش",
+trust1:"دید لحظه‌ای از وضعیت عملیات",trust2:"اتصال فرایندها به یکدیگر",trust3:"کنترل و ردپای قابل‌پیگیری",trust4:"دستیار هوشمند تصمیم‌یار",
+sol_kicker:"راهکارهای عملیاتی",sol_title:"مسئله را از کف عملیات حل کنید؛ نه فقط از روی گزارش.",sol_desc:"زیرو اطلاعات پراکنده را به تصویر روشن‌تری از کار روزانه تبدیل می‌کند؛ تا مدیر، انباردار، برنامه‌ریز و واحد مالی بر مبنای یک جریان مشترک تصمیم بگیرند.",
+sol1_title:"انبارداری دیداری و مکان‌محور",sol1_desc:"انباردار با ورود به محیط، نقشه قفسه‌ها، راهروها، موقعیت کالا، ظرفیت و وضعیت موجودی را به‌صورت تصویری می‌بیند؛ نه اینکه برای پیدا کردن کالا میان فهرست‌ها جست‌وجو کند.",sol1_b1:"موقعیت‌یابی کالا و نمایش خانه‌های خالی یا اشغال‌شده",sol1_b2:"تفکیک موجودی آزاد، رزروشده، قرنطینه و نیازمند شمارش",sol1_b3:"راهنمای مسیر برداشت و جانمایی بر اساس قواعد مصوب",
+sol2_title:"فاکتورساز و کنترل اسناد فروش",sol2_desc:"صدور پیش‌فاکتور و فاکتور را به اطلاعات مشتری، کالا، قیمت، سفارش و سوابق مرتبط کنید؛ کنترل‌های قبل از ثبت، خطاهای تکراری و مغایرت‌های قابل پیشگیری را کاهش می‌دهند.",sol2_b1:"تبدیل سفارش تأییدشده به پیش‌فاکتور و فاکتور",sol2_b2:"کنترل فیلدهای الزامی و مغایرت‌های اطلاعاتی",sol2_b3:"ردیابی وضعیت سند از پیش‌نویس تا تأیید و ارسال",
+sol3_title:"کنترل ریسک مالیاتی و مالی",sol3_desc:"پیش از تبدیل اختلاف‌های کوچک به پرونده‌های پرهزینه، فروش، خرید، اسناد پشتیبان، گردش حساب و وضعیت ثبت را کنار هم بررسی کنید و موارد نیازمند رسیدگی را زودتر ببینید.",sol3_b1:"هشدار درباره اسناد ناقص یا اطلاعات ناسازگار",sol3_b2:"فهرست مغایرت‌های فروش، خرید و پرداخت",sol3_b3:"آماده‌سازی مستندات و مسیر پیگیری اصلاح",
+sol4_title:"آمادگی اعتباری و پرونده تسهیلات",sol4_desc:"تصویر منظم‌تری از فروش، مطالبات، بدهی‌ها، جریان نقد و اسناد مالی بسازید تا آماده‌سازی پرونده اعتباری و پاسخ‌گویی به درخواست‌های بانک با اتکا به اطلاعات قابل ردیابی انجام شود.",sol4_b1:"گردآوری شاخص‌ها و مدارک موردنیاز پرونده",sol4_b2:"نمایش روند مطالبات، تعهدات و جریان وجوه",sol4_b3:"شناسایی نواقص اطلاعاتی پیش از ارائه پرونده",
+sol5_title:"تداوم کار حسابداری و کنترل داخلی",sol5_desc:"فرایندها و سوابق کاری را از افراد جدا کنید. با گردش‌کار روشن، چک‌لیست، مسئول جایگزین و تاریخچه اقدامات، غیبت یک کارمند نباید کل عملیات حسابداری را متوقف کند.",sol5_b1:"تقویم وظایف و پیگیری سررسیدها",sol5_b2:"ثبت وضعیت کار، مسئول و مستندات",sol5_b3:"تحویل کار و ادامه فرایند توسط جانشین مجاز",
+sol6_title:"استقرار متناسب با سازمان",sol6_desc:"سامانه بر اساس ساختار، نقش‌ها، گردش کار و داده‌های واقعی سازمان پیکربندی می‌شود؛ با امکان همراهی تیم اجرایی و دستیار هوشمند برای راهنمایی کاربران و برنامه‌ریزی.",sol6_b1:"شناخت فرایند و طراحی نقشه استقرار",sol6_b2:"تعریف نقش‌ها، کنترل‌ها و نقاط تأیید",sol6_b3:"آموزش، ارزیابی و توسعه مرحله‌ای",
+process_kicker:"کنترل تولید و سفارش",process_title:"از لحظه دریافت سفارش تا تحویل؛ مسیر کار قابل مشاهده و پیگیری است.",process_desc:"سفارش مشتری به نقطه شروع یک جریان هماهنگ تبدیل می‌شود. وضعیت مواد، ظرفیت، برنامه تولید، کنترل کیفیت و ارسال در مراحل مرتبط دیده می‌شوند تا تأخیر یا کمبود، پیش از تبدیل‌شدن به بحران مشخص شود.",process_c1:"بررسی موجودی مواد و کالاهای موردنیاز سفارش",process_c2:"برنامه‌ریزی تولید و خرید بر اساس کسری و ظرفیت",process_c3:"پیگیری ساخت، کنترل کیفیت، بسته‌بندی و ارسال",process_c4:"نمایش وضعیت سفارش و نقاط نیازمند تصمیم",process_cta:"بررسی فرایند تولید سازمان",diagram_title:"نقشه نمونه جریان سفارش تا تحویل",step1:"دریافت سفارش",step1s:"ثبت نیاز و موعد تحویل",step2:"کنترل موجودی",step2s:"مواد، قطعات و کالای آماده",step3:"برنامه‌ریزی",step3s:"تولید، خرید و ظرفیت",step4:"ساخت و کنترل",step4s:"پیشرفت و کیفیت",step5:"تحویل",step5s:"بسته‌بندی و ارسال",diagram_note:"در هر مرحله، مسئول، زمان، وضعیت، مدارک و علت توقف قابل تعریف و پیگیری است. جزئیات گردش کار در مرحله تحلیل سازمان نهایی می‌شود.",
+wms_kicker:"WMS / مدیریت انبار",wms_title:"انباردار لازم نیست انبار را حفظ باشد؛ سیستم باید انبار را به او نشان دهد.",wms_desc:"در نمای دیداری انبار، موقعیت هر کالا و وضعیت هر خانه با رنگ و نشانه مشخص می‌شود. کاربر می‌تواند از نمای کلی به راهرو، قفسه و محل نگهداری برسد و بداند کالای درخواستی کجا قرار دارد و آیا موجودی قابل تخصیص است.",wms_c1:"جست‌وجوی کالا و نمایش موقعیت دقیق نگهداری",wms_c2:"نمایش ظرفیت، خانه خالی، موجودی و هشدار کمبود",wms_c3:"کنترل دریافت، جابه‌جایی، برداشت و شمارش",wms_c4:"قابل تنظیم برای چیدمان و قواعد هر انبار",wms_cta:"درخواست ارزیابی انبار",map_title:"نقشه نمونه موقعیت کالا",map_sub:"راهرو A و B · قفسه‌بندی نمونه",bin1:"کالای موجود · ۲۴ واحد",bin2:"زیر نقطه سفارش",bin3:"رزرو سفارش · ۸ واحد",bin4:"موقعیت خالی",bin5:"کالای قابل برداشت",bin6:"نیازمند شمارش",bin_available:"موجود",bin_low:"هشدار",bin_reserved:"رزروشده",bin_empty:"خالی",bin_count:"شمارش",map_legend1:"سبز: موجود",map_legend2:"طلایی: نیازمند اقدام",map_legend3:"خاکستری: خالی",
+ai_kicker:"ZEE / دستیار هوشمند",ai_title:"از داده عملیاتی تا پیشنهاد اقدام بعدی",ai_desc:"دستیار هوشمند می‌تواند با دسترسی‌های تعریف‌شده، وضعیت سفارش، موجودی و نیاز خرید را تحلیل کند و پیشنهاد قابل بررسی ارائه دهد؛ تصمیم و تأیید نهایی طبق مجوزها و قواعد سازمان انجام می‌شود.",chat_q:"برای سفارش ۴۸۲، آیا همه اقلام در انبار موجود است؟",chat_a:"دو قلم موجودی کافی دارند؛ یک قلم ۱۸ واحد کسری دارد. پیشنهاد: بررسی موجودی قابل انتقال و سپس تهیه درخواست خرید برای کسری تأییدشده.",tag_stock:"کنترل موجودی",tag_plan:"پیشنهاد برنامه‌ریزی",tag_approval:"نیازمند تأیید کاربر",ai_side_kicker:"دستیار برنامه‌ریزی خرید",ai_side_title:"قبل از توقف تولید، کسری مواد را ببینید.",ai_side_desc:"دستیار برنامه‌ریزی می‌تواند سفارش‌های باز، موجودی قابل استفاده، حداقل موجودی، زمان تأمین و برنامه تولید را کنار هم بگذارد و اقلام نیازمند خرید را اولویت‌بندی کند.",ai_c1:"شناسایی اقلام کسری برای سفارش یا برنامه تولید",ai_c2:"پیشنهاد مقدار و اولویت خرید بر اساس داده‌های موجود",ai_c3:"نمایش فرض‌ها و دلایل هر پیشنهاد",ai_c4:"ایجاد درخواست خرید فقط پس از تأیید مجاز",ai_disclaimer:"پیشنهاد هوشمند جایگزین کنترل انسانی، مجوز خرید یا تأیید مالی نیست.",
+risk_kicker:"کنترل مالی و تاب‌آوری سازمان",risk_title:"ریسک‌ها را زودتر ببینید؛ وابستگی عملیات به حافظه افراد را کمتر کنید.",risk_desc:"زیرو با ایجاد نظم در داده، سند و گردش کار، به تیم کمک می‌کند خطاها و نواقص قابل پیشگیری را پیش از موعد رسیدگی شناسایی کند.",risk1_title:"کاهش ریسک جرائم و مغایرت‌های مالیاتی",risk1_desc:"کنترل اسناد فروش و خرید، اطلاعات ناقص، مغایرت مبالغ و مدارک پشتیبان؛ برای اینکه موارد نیازمند بررسی پیش از ارسال یا رسیدگی مشخص شوند.",risk2_title:"تداوم عملیات با غیبت کارکنان",risk2_desc:"وظایف، موعدها، سوابق و مدارک در گردش کار ثبت می‌شوند؛ همکار جایگزین مجاز می‌تواند کار را از آخرین وضعیت مستند ادامه دهد.",risk3_title:"آمادگی بهتر برای اعتبار و تسهیلات",risk3_desc:"گزارش منظم از فروش، مطالبات، بدهی‌ها و جریان نقد به آماده‌سازی مستندات و شفافیت اطلاعات پرونده اعتباری کمک می‌کند.",risk_disclaimer:"زیرو ابزار کنترل و آماده‌سازی اطلاعات است؛ کاهش قطعی جرائم مالیاتی، تأیید اعتبار یا دریافت تسهیلات را تضمین نمی‌کند. نتیجه به کیفیت داده‌ها، مقررات جاری و ارزیابی مراجع ذی‌صلاح وابسته است.",
+deploy_kicker:"استقرار و توسعه",deploy_title:"از شناخت فرایند تا استقرار؛ متناسب با واقعیت کسب‌وکار شما.",deploy_desc:"راه‌اندازی مؤثر با شناخت گردش کار، ساختار انبار، نقش‌ها، اسناد و نقاط کنترل آغاز می‌شود. زیرو می‌تواند با همراهی تیم استقرار یا با راهنمایی مرحله‌ای دستیار هوشمند، متناسب با دامنه توافق‌شده پیکربندی شود.",deploy_c1:"ارزیابی فرایندها و تعیین محدوده استقرار",deploy_c2:"پیکربندی نقش‌ها، فرم‌ها و گردش‌کارها",deploy_c3:"آموزش کاربران و اجرای سناریوهای پذیرش",deploy_c4:"تحویل مرحله‌ای و بهبود بر اساس بازخورد واقعی",deploy_steps_title:"مسیر پیشنهادی همکاری",deploy_s1:"جلسه شناخت و ثبت مسئله‌های اولویت‌دار",deploy_s2:"نمایش سناریو بر اساس فرایند واقعی سازمان",deploy_s3:"توافق بر محدوده، مسئولیت‌ها و برنامه استقرار",deploy_s4:"پیکربندی، آموزش و ارزیابی پذیرش",deploy_cta:"شروع ارزیابی نیاز سازمان",
+cta_title:"مسئله عملیاتی شما چیست؟",cta_desc:"به‌جای یک دموی عمومی، سناریوی متناسب با فرایند سازمانتان را بررسی کنیم.",cta_btn:"ثبت درخواست بررسی",form_kicker:"درخواست جلسه و ارزیابی",form_title:"از مسئله سازمانتان بگویید.",form_desc:"اطلاعات اولیه را ثبت کنید تا برای شناخت نیاز، دامنه راهکار و سناریوی مناسب با شما تماس بگیریم. اطلاعات این فرم فقط برای پیگیری درخواست استفاده می‌شود.",contact_note:"پاسخ‌گویی پس از بررسی درخواست",f_name:"نام و نام خانوادگی *",f_company:"نام سازمان *",f_email:"ایمیل کاری *",f_phone:"شماره تماس *",f_area:"حوزه موردنظر",f_choose:"انتخاب کنید",f_wms:"مدیریت انبار و WMS",f_production:"تولید و کنترل سفارش",f_purchase:"برنامه‌ریزی خرید و تأمین",f_invoice:"فاکتورساز و اسناد فروش",f_tax:"کنترل ریسک مالیاتی و مالی",f_credit:"آمادگی اعتباری و تسهیلات",f_deploy:"استقرار و یکپارچه‌سازی",f_other:"سایر موارد",f_need:"شرح مسئله یا نیاز سازمان",f_consent:"با استفاده از اطلاعات فوق برای پیگیری این درخواست موافقم.",form_delivery_note:"با ارسال فرم، برنامه ایمیل شما برای ارسال درخواست به ai@zearo.ir باز می‌شود؛ ارسال نهایی پس از تأیید شما انجام خواهد شد.",f_submit:"آماده‌سازی درخواست",footer_desc:"پلتفرم هوشمند عملیات سازمانی؛ برای دید بهتر، کنترل دقیق‌تر و تصمیم‌گیری متصل.",footer_products:"راهکارها",footer_contact:"ارتباط با زیرو",copyright:"تمام حقوق محفوظ است.",footer_tag:"عملیات روشن‌تر. تصمیم‌های مطمئن‌تر."
+},
+en:{
+nav_products:"Products",nav_solutions:"Solutions",nav_wms:"Warehouse",nav_process:"Production flow",nav_about:"About ZEARO",nav_contact:"Talk to us",nav_cta:"Book a meeting",
+hero_eyebrow:"ZEARO / ENTERPRISE OPERATIONS PLATFORM",hero_title:"From warehouse stock to order delivery — see the whole operation.",hero_desc:"ZEARO connects warehouse, production, purchasing and financial controls into traceable workflows, with an intelligent assistant to support faster decisions.",hero_cta:"Assess your business needs",hero_more:"Explore solutions",hero_note:"Capabilities are evaluated and configured around each organization's real processes.",
+warehouse_title:"Visual warehouse view",warehouse_live:"Illustrative operations view",rack_stock:"Available to pick",rack_reorder:"Needs review",rack_reserved:"Reserved for order",rack_check:"Layout check",legend_available:"Available",legend_attention:"Action needed",legend_order:"Order-related",
+trust1:"Clear operational visibility",trust2:"Connected workflows",trust3:"Traceable controls and history",trust4:"Intelligent decision support",
+sol_kicker:"Operational solutions",sol_title:"Solve problems where work happens — not only in reports.",sol_desc:"ZEARO turns fragmented information into a clearer view of daily operations, helping managers, warehouse teams, planners and finance work from a shared process.",
+sol1_title:"Visual, location-based warehousing",sol1_desc:"Warehouse staff can see aisles, racks, item locations, capacity and stock status visually instead of searching through lists to find an item.",sol1_b1:"Locate items and identify empty or occupied bins",sol1_b2:"Separate available, reserved, quarantined and count-required stock",sol1_b3:"Guide picking and put-away according to approved rules",
+sol2_title:"Invoice creation and sales-document controls",sol2_desc:"Connect quotations and invoices to customer, item, price, order and history data. Pre-posting checks help reduce recurring errors and preventable discrepancies.",sol2_b1:"Convert approved orders into quotations and invoices",sol2_b2:"Validate required fields and inconsistent information",sol2_b3:"Track documents from draft through approval and dispatch",
+sol3_title:"Tax and financial risk controls",sol3_desc:"Review sales, purchases, supporting documents, account movements and filing status together, so issues can be identified before they become costly cases.",sol3_b1:"Flag incomplete documents or inconsistent data",sol3_b2:"List sales, purchase and payment discrepancies",sol3_b3:"Prepare evidence and a correction follow-up trail",
+sol4_title:"Credit readiness and loan documentation",sol4_desc:"Build a more organized view of sales, receivables, liabilities, cash flow and financial records to support credit-file preparation and bank enquiries with traceable information.",sol4_b1:"Collect relevant indicators and supporting records",sol4_b2:"Show trends in receivables, obligations and cash flow",sol4_b3:"Identify information gaps before submitting a file",
+sol5_title:"Accounting continuity and internal control",sol5_desc:"Make processes independent of individual memory. With clear workflows, checklists, delegated coverage and action history, one employee's absence need not stop accounting operations.",sol5_b1:"Task calendar and due-date tracking",sol5_b2:"Record task status, owner and supporting documents",sol5_b3:"Allow an authorized colleague to continue from the documented state",
+sol6_title:"Deployment tailored to your organization",sol6_desc:"Configure the system around your structure, roles, workflows and actual data, with implementation support and an intelligent assistant for user guidance and planning.",sol6_b1:"Process discovery and deployment roadmap",sol6_b2:"Define roles, controls and approval points",sol6_b3:"Training, evaluation and phased rollout",
+process_kicker:"Production and order control",process_title:"From order intake to delivery, every stage can be visible and traceable.",process_desc:"A customer order starts a coordinated flow. Material availability, capacity, production planning, quality checks and dispatch are visible at the relevant stages, so shortages and delays surface earlier.",process_c1:"Check materials and finished goods required for the order",process_c2:"Plan production and purchasing around shortages and capacity",process_c3:"Track manufacturing, quality, packing and dispatch",process_c4:"Show order status and decisions that need attention",process_cta:"Review your production flow",diagram_title:"Illustrative order-to-delivery flow",step1:"Order intake",step1s:"Capture needs and due date",step2:"Stock check",step2s:"Materials, parts and finished goods",step3:"Planning",step3s:"Production, purchasing and capacity",step4:"Build and inspect",step4s:"Progress and quality",step5:"Delivery",step5s:"Packing and dispatch",diagram_note:"At each stage, owners, timing, status, documents and hold reasons can be defined and tracked. The final workflow is agreed during process discovery.",
+wms_kicker:"WMS / Warehouse management",wms_title:"Warehouse staff should not have to memorize the warehouse. The system should show it.",wms_desc:"A visual warehouse view uses clear indicators for item locations and bin status. Users can move from an overview to an aisle, rack and storage location to see where an item is and whether stock is available for allocation.",wms_c1:"Search items and show their exact storage location",wms_c2:"View capacity, empty bins, stock and shortage alerts",wms_c3:"Control receiving, transfers, picking and counting",wms_c4:"Configure layouts and rules for each warehouse",wms_cta:"Request a warehouse assessment",map_title:"Illustrative item-location map",map_sub:"Aisles A and B · sample rack layout",bin1:"In stock · 24 units",bin2:"Below reorder point",bin3:"Order reserved · 8 units",bin4:"Empty location",bin5:"Available to pick",bin6:"Count required",bin_available:"Available",bin_low:"Alert",bin_reserved:"Reserved",bin_empty:"Empty",bin_count:"Count",map_legend1:"Green: available",map_legend2:"Gold: action needed",map_legend3:"Grey: empty",
+ai_kicker:"ZEE / Intelligent assistant",ai_title:"From operational data to the next suggested action",ai_desc:"Within configured access, the assistant can analyze orders, stock and purchasing needs and provide reviewable suggestions. Decisions and final approvals remain subject to organizational permissions and rules.",chat_q:"Are all items for order 482 available in the warehouse?",chat_a:"Two items have sufficient stock; one item is short by 18 units. Suggested next step: check transferable stock, then prepare a purchase request for the confirmed shortage.",tag_stock:"Stock check",tag_plan:"Planning suggestion",tag_approval:"User approval required",ai_side_kicker:"Intelligent purchasing planner",ai_side_title:"See material shortages before production stops.",ai_side_desc:"The planning assistant can compare open orders, usable stock, minimum levels, lead times and the production plan to prioritize items that may need purchasing.",ai_c1:"Identify shortages for orders or production plans",ai_c2:"Suggest quantities and purchasing priorities from available data",ai_c3:"Show assumptions and reasons behind each suggestion",ai_c4:"Create a purchase request only after authorized approval",ai_disclaimer:"An AI suggestion does not replace human review, purchasing authority or financial approval.",
+risk_kicker:"Financial control and business resilience",risk_title:"See risks earlier. Reduce operational dependence on individual memory.",risk_desc:"By organizing data, documents and workflows, ZEARO helps teams identify preventable errors and missing information before review deadlines.",risk1_title:"Reduce exposure to tax penalties and discrepancies",risk1_desc:"Check sales and purchase documents, missing information, amount mismatches and supporting records so items needing review are visible before filing or audit.",risk2_title:"Keep work moving during staff absence",risk2_desc:"Tasks, due dates, history and documents are recorded in workflows, allowing an authorized colleague to continue from the last documented state.",risk3_title:"Improve credit and financing readiness",risk3_desc:"Consistent reporting on sales, receivables, liabilities and cash flow helps organize supporting records and improve the clarity of a credit application.",risk_disclaimer:"ZEARO supports controls and information preparation; it does not guarantee tax-penalty avoidance, credit approval or financing. Outcomes depend on data quality, current regulations and competent authorities.",
+deploy_kicker:"Deployment and evolution",deploy_title:"From process discovery to rollout — aligned with how your business works.",deploy_desc:"Effective deployment starts by understanding workflows, warehouse structure, roles, documents and control points. ZEARO can be configured with an implementation team or guided steps from the intelligent assistant, within an agreed scope.",deploy_c1:"Assess processes and define deployment scope",deploy_c2:"Configure roles, forms and workflows",deploy_c3:"Train users and run acceptance scenarios",deploy_c4:"Deliver in phases and improve from real feedback",deploy_steps_title:"Suggested engagement path",deploy_s1:"Discovery meeting and priority issue capture",deploy_s2:"Scenario demonstration based on real processes",deploy_s3:"Agree scope, responsibilities and rollout plan",deploy_s4:"Configure, train and evaluate acceptance",deploy_cta:"Start a business needs assessment",
+cta_title:"What operational problem should we solve?",cta_desc:"Instead of a generic demo, let's review a scenario built around your actual process.",cta_btn:"Submit an enquiry",form_kicker:"Meeting and assessment request",form_title:"Tell us what your organization needs.",form_desc:"Share a few details so we can understand your needs, solution scope and a relevant scenario. Your information is used to follow up on this request.",contact_note:"We will respond after reviewing your request",f_name:"Full name *",f_company:"Organization *",f_email:"Work email *",f_phone:"Phone number *",f_area:"Area of interest",f_choose:"Choose an option",f_wms:"Warehouse management / WMS",f_production:"Production and order control",f_purchase:"Purchasing and supply planning",f_invoice:"Invoice creation and sales documents",f_tax:"Tax and financial risk controls",f_credit:"Credit readiness and financing",f_deploy:"Deployment and integration",f_other:"Other",f_need:"Describe your business need",f_consent:"I agree that the information above may be used to follow up on this request.",form_delivery_note:"Submitting opens your email application with a request addressed to ai@zearo.ir. The message is sent only after you confirm it.",f_submit:"Prepare enquiry",footer_desc:"An intelligent enterprise operations platform for better visibility, stronger controls and connected decisions.",footer_products:"Solutions",footer_contact:"Contact ZEARO",copyright:"All rights reserved.",footer_tag:"Clearer operations. Better-informed decisions."
+},
+ar:{
+nav_products:"المنتجات",nav_solutions:"الحلول",nav_wms:"إدارة المستودعات",nav_process:"مسار الإنتاج",nav_about:"عن زيرو",nav_contact:"تواصل معنا",nav_cta:"احجز اجتماعاً",
+hero_eyebrow:"ZEARO / منصة تشغيل المؤسسات",hero_title:"من مخزون المستودع إلى تسليم الطلب؛ أصبحت الصورة أوضح.",hero_desc:"تربط زيرو عمليات المستودعات والإنتاج والمشتريات والرقابة المالية ضمن مسارات قابلة للتتبع، مع مساعد ذكي لدعم اتخاذ القرار بسرعة أكبر.",hero_cta:"قيّم احتياجات مؤسستك",hero_more:"استكشف الحلول",hero_note:"يتم تقييم الإمكانات وتهيئتها وفق احتياجات المؤسسة وعملياتها الفعلية.",
+warehouse_title:"عرض مرئي للمستودع",warehouse_live:"مثال توضيحي تشغيلي",rack_stock:"متاح للصرف",rack_reorder:"يتطلب المراجعة",rack_reserved:"محجوز للطلب",rack_check:"مراجعة الترتيب",legend_available:"متاح",legend_attention:"يتطلب إجراءً",legend_order:"مرتبط بطلب",
+trust1:"رؤية واضحة للعمليات",trust2:"ترابط مسارات العمل",trust3:"رقابة وسجل قابل للتتبع",trust4:"مساعد ذكي لدعم القرار",
+sol_kicker:"حلول تشغيلية",sol_title:"عالج المشكلة في موقع العمل، وليس في التقارير فقط.",sol_desc:"تحوّل زيرو المعلومات المتفرقة إلى صورة أوضح للعمل اليومي، ليعمل المدير وفريق المستودع والمخطط والإدارة المالية وفق مسار مشترك.",
+sol1_title:"إدارة مرئية للمستودع حسب الموقع",sol1_desc:"يمكن لموظف المستودع رؤية الممرات والرفوف ومواقع الأصناف والسعة وحالة المخزون بصرياً بدلاً من البحث في القوائم للعثور على الصنف.",sol1_b1:"تحديد موقع الصنف وإظهار المواقع الفارغة والمشغولة",sol1_b2:"تمييز المخزون المتاح والمحجوز والمعزول والمطلوب جرده",sol1_b3:"إرشاد الالتقاط والتخزين وفق القواعد المعتمدة",
+sol2_title:"إنشاء الفواتير وضبط مستندات المبيعات",sol2_desc:"اربط عروض الأسعار والفواتير ببيانات العميل والصنف والسعر والطلب والسجل. تساعد ضوابط ما قبل التسجيل على تقليل الأخطاء المتكررة والفروقات الممكن تجنبها.",sol2_b1:"تحويل الطلب المعتمد إلى عرض سعر وفاتورة",sol2_b2:"التحقق من الحقول الإلزامية وتعارض البيانات",sol2_b3:"تتبع المستند من المسودة حتى الاعتماد والإرسال",
+sol3_title:"ضوابط المخاطر الضريبية والمالية",sol3_desc:"راجع المبيعات والمشتريات والمستندات المؤيدة وحركة الحسابات وحالة التسجيل معاً، لاكتشاف المسائل التي تحتاج إلى معالجة قبل أن تصبح مكلفة.",sol3_b1:"تنبيه بشأن المستندات الناقصة أو البيانات غير المتوافقة",sol3_b2:"قائمة بفروقات المبيعات والمشتريات والمدفوعات",sol3_b3:"إعداد المستندات ومسار متابعة التصحيح",
+sol4_title:"الجاهزية الائتمانية وملف التمويل",sol4_desc:"أنشئ صورة أكثر تنظيماً للمبيعات والذمم والالتزامات والتدفقات النقدية والسجلات المالية لدعم إعداد الملف الائتماني والرد على طلبات البنك بمعلومات قابلة للتتبع.",sol4_b1:"جمع المؤشرات والمستندات المطلوبة للملف",sol4_b2:"عرض اتجاهات الذمم والالتزامات والتدفقات النقدية",sol4_b3:"تحديد نواقص المعلومات قبل تقديم الملف",
+sol5_title:"استمرارية المحاسبة والرقابة الداخلية",sol5_desc:"اجعل الإجراءات مستقلة عن ذاكرة الأفراد. فمع مسارات عمل واضحة وقوائم تحقق ومسؤول بديل وسجل للإجراءات، لا ينبغي أن يؤدي غياب موظف إلى توقف العمل المحاسبي.",sol5_b1:"تقويم المهام ومتابعة مواعيد الاستحقاق",sol5_b2:"تسجيل حالة المهمة والمسؤول والمستندات",sol5_b3:"تمكين زميل مخوّل من متابعة العمل من آخر حالة موثقة",
+sol6_title:"تنفيذ يناسب مؤسستك",sol6_desc:"تتم تهيئة النظام وفق الهيكل والأدوار ومسارات العمل والبيانات الفعلية للمؤسسة، مع إمكانية دعم فريق التنفيذ ومساعد ذكي لإرشاد المستخدمين والتخطيط.",sol6_b1:"فهم العمليات وإعداد خارطة التنفيذ",sol6_b2:"تحديد الأدوار والضوابط ونقاط الاعتماد",sol6_b3:"التدريب والتقييم والتوسع المرحلي",
+process_kicker:"ضبط الإنتاج والطلبات",process_title:"من استلام الطلب إلى التسليم؛ مسار العمل واضح وقابل للمتابعة.",process_desc:"يبدأ التدفق المنسق بطلب العميل. وتظهر حالة المواد والطاقة الإنتاجية وخطة الإنتاج وفحص الجودة والإرسال في مراحلها، لتحديد النقص والتأخير مبكراً.",process_c1:"التحقق من المواد والمنتجات المطلوبة للطلب",process_c2:"تخطيط الإنتاج والشراء وفق النقص والطاقة",process_c3:"متابعة التصنيع والجودة والتعبئة والإرسال",process_c4:"عرض حالة الطلب والنقاط التي تحتاج إلى قرار",process_cta:"راجع مسار الإنتاج في مؤسستك",diagram_title:"مخطط توضيحي لمسار الطلب حتى التسليم",step1:"استلام الطلب",step1s:"تسجيل الاحتياج وموعد التسليم",step2:"فحص المخزون",step2s:"المواد والقطع والمنتج الجاهز",step3:"التخطيط",step3s:"الإنتاج والشراء والطاقة",step4:"التصنيع والفحص",step4s:"التقدم والجودة",step5:"التسليم",step5s:"التعبئة والإرسال",diagram_note:"يمكن تحديد المسؤول والوقت والحالة والمستندات وسبب التوقف في كل مرحلة. ويتم اعتماد تفاصيل مسار العمل خلال تحليل المؤسسة.",
+wms_kicker:"WMS / إدارة المستودعات",wms_title:"لا ينبغي لموظف المستودع حفظ مواقع المستودع؛ على النظام أن يعرضها له.",wms_desc:"يعرض المستودع المرئي موقع كل صنف وحالة كل خانة من خلال ألوان وإشارات واضحة. ويمكن للمستخدم الانتقال من النظرة العامة إلى الممر والرف وموقع التخزين لمعرفة مكان الصنف وما إذا كان المخزون متاحاً للتخصيص.",wms_c1:"البحث عن الصنف وإظهار موقع التخزين الدقيق",wms_c2:"عرض السعة والمواقع الفارغة والمخزون وتنبيهات النقص",wms_c3:"ضبط الاستلام والتحويل والالتقاط والجرد",wms_c4:"إمكانية تهيئة التخطيط وقواعد كل مستودع",wms_cta:"اطلب تقييم المستودع",map_title:"خريطة توضيحية لمواقع الأصناف",map_sub:"الممران A وB · تخطيط رفوف نموذجي",bin1:"متوفر بالمخزون · 24 وحدة",bin2:"أقل من نقطة إعادة الطلب",bin3:"محجوز للطلب · 8 وحدات",bin4:"موقع فارغ",bin5:"صنف متاح للصرف",bin6:"يتطلب الجرد",bin_available:"متاح",bin_low:"تنبيه",bin_reserved:"محجوز",bin_empty:"فارغ",bin_count:"جرد",map_legend1:"أخضر: متاح",map_legend2:"ذهبي: يتطلب إجراءً",map_legend3:"رمادي: فارغ",
+ai_kicker:"ZEE / المساعد الذكي",ai_title:"من البيانات التشغيلية إلى اقتراح الخطوة التالية",ai_desc:"يمكن للمساعد، ضمن الصلاحيات المحددة، تحليل الطلبات والمخزون واحتياجات الشراء وتقديم اقتراحات قابلة للمراجعة. وتظل القرارات والموافقات النهائية خاضعة لصلاحيات المؤسسة وقواعدها.",chat_q:"هل جميع أصناف الطلب 482 متوفرة في المستودع؟",chat_a:"يتوفر صنفان بكمية كافية، ويوجد نقص قدره 18 وحدة في صنف واحد. الاقتراح: فحص المخزون القابل للتحويل ثم إعداد طلب شراء للنقص المؤكد.",tag_stock:"فحص المخزون",tag_plan:"اقتراح تخطيط",tag_approval:"يتطلب موافقة المستخدم",ai_side_kicker:"مساعد تخطيط المشتريات",ai_side_title:"اكتشف نقص المواد قبل توقف الإنتاج.",ai_side_desc:"يمكن لمساعد التخطيط مقارنة الطلبات المفتوحة والمخزون القابل للاستخدام والحد الأدنى ومواعيد التوريد وخطة الإنتاج، لترتيب الأصناف التي قد تحتاج إلى شراء.",ai_c1:"تحديد النواقص للطلبات أو خطط الإنتاج",ai_c2:"اقتراح الكميات وأولويات الشراء وفق البيانات المتاحة",ai_c3:"عرض الافتراضات وأسباب كل اقتراح",ai_c4:"إنشاء طلب شراء بعد موافقة المستخدم المخوّل فقط",ai_disclaimer:"لا يحل الاقتراح الذكي محل المراجعة البشرية أو صلاحية الشراء أو الاعتماد المالي.",
+risk_kicker:"الرقابة المالية ومرونة المؤسسة",risk_title:"اكتشف المخاطر مبكراً وقلل اعتماد العمليات على ذاكرة الأفراد.",risk_desc:"من خلال تنظيم البيانات والمستندات ومسارات العمل، تساعد زيرو الفريق على اكتشاف الأخطاء والنواقص الممكن تجنبها قبل مواعيد المراجعة.",risk1_title:"تقليل التعرض للغرامات والفروقات الضريبية",risk1_desc:"مراجعة مستندات المبيعات والمشتريات والبيانات الناقصة وفروقات المبالغ والمستندات المؤيدة، لإظهار ما يحتاج إلى مراجعة قبل الإقرار أو التدقيق.",risk2_title:"استمرار العمل عند غياب الموظفين",risk2_desc:"تُسجل المهام والمواعيد والسجلات والمستندات ضمن مسارات العمل، ليتمكن زميل مخوّل من المتابعة من آخر حالة موثقة.",risk3_title:"تحسين الجاهزية الائتمانية والتمويلية",risk3_desc:"تساعد التقارير المنتظمة عن المبيعات والذمم والالتزامات والتدفقات النقدية في تنظيم المستندات ووضوح معلومات طلب التمويل.",risk_disclaimer:"تدعم زيرو الرقابة وإعداد المعلومات، ولا تضمن تجنب الغرامات الضريبية أو الموافقة الائتمانية أو الحصول على التمويل. وتعتمد النتائج على جودة البيانات والأنظمة السارية وتقييم الجهات المختصة.",
+deploy_kicker:"التنفيذ والتطوير",deploy_title:"من فهم العمليات إلى التنفيذ؛ بما يتوافق مع واقع أعمالك.",deploy_desc:"يبدأ التنفيذ الفعال بفهم مسارات العمل وهيكل المستودع والأدوار والمستندات ونقاط الرقابة. ويمكن تهيئة زيرو بمرافقة فريق التنفيذ أو بإرشاد مرحلي من المساعد الذكي ضمن نطاق متفق عليه.",deploy_c1:"تقييم العمليات وتحديد نطاق التنفيذ",deploy_c2:"تهيئة الأدوار والنماذج ومسارات العمل",deploy_c3:"تدريب المستخدمين وتنفيذ سيناريوهات القبول",deploy_c4:"التسليم المرحلي والتحسين وفق الملاحظات الفعلية",deploy_steps_title:"مسار التعاون المقترح",deploy_s1:"اجتماع تعريفي وتسجيل الأولويات",deploy_s2:"عرض سيناريو مبني على عمليات المؤسسة الفعلية",deploy_s3:"الاتفاق على النطاق والمسؤوليات وخطة التنفيذ",deploy_s4:"التهيئة والتدريب وتقييم القبول",deploy_cta:"ابدأ تقييم احتياجات المؤسسة",
+cta_title:"ما المشكلة التشغيلية التي تريد حلها؟",cta_desc:"بدلاً من عرض عام، لنراجع سيناريو مبنياً على عمليات مؤسستك الفعلية.",cta_btn:"إرسال طلب",form_kicker:"طلب اجتماع وتقييم",form_title:"أخبرنا باحتياجات مؤسستك.",form_desc:"شارك بعض المعلومات الأولية لنتعرف على احتياجاتك ونطاق الحل والسيناريو المناسب. تُستخدم المعلومات لمتابعة هذا الطلب فقط.",contact_note:"سيتم الرد بعد مراجعة الطلب",f_name:"الاسم الكامل *",f_company:"اسم المؤسسة *",f_email:"البريد الإلكتروني للعمل *",f_phone:"رقم الهاتف *",f_area:"مجال الاهتمام",f_choose:"اختر",f_wms:"إدارة المستودعات / WMS",f_production:"الإنتاج وضبط الطلبات",f_purchase:"تخطيط المشتريات والتوريد",f_invoice:"إنشاء الفواتير ومستندات المبيعات",f_tax:"الرقابة على المخاطر الضريبية والمالية",f_credit:"الجاهزية الائتمانية والتمويل",f_deploy:"التنفيذ والتكامل",f_other:"أخرى",f_need:"اشرح احتياج المؤسسة",f_consent:"أوافق على استخدام المعلومات أعلاه لمتابعة هذا الطلب.",form_delivery_note:"عند إرسال النموذج، سيفتح تطبيق البريد لديك رسالة إلى ai@zearo.ir. لن تُرسل الرسالة إلا بعد تأكيدك.",f_submit:"إعداد الطلب",footer_desc:"منصة ذكية لتشغيل المؤسسات من أجل رؤية أفضل ورقابة أدق وقرارات مترابطة.",footer_products:"الحلول",footer_contact:"تواصل مع زيرو",copyright:"جميع الحقوق محفوظة.",footer_tag:"عمليات أوضح. قرارات أكثر استنارة."
+}};
+function setLanguage(lang){const dict=translations[lang]||translations.fa;document.documentElement.lang=lang;document.documentElement.dir=lang==="en"?"ltr":"rtl";document.querySelectorAll("[data-t]").forEach(el=>{const key=el.getAttribute("data-t");if(dict[key]!==undefined)el.textContent=dict[key]});document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));document.title=lang==="en"?"ZEARO | Intelligent Enterprise Operations Platform":lang==="ar"?"ZEARO | منصة تشغيل المؤسسات الذكية":"ZEARO | پلتفرم هوشمند مدیریت و عملیات سازمان";const u=new URL(location.href);if(lang==="fa")u.searchParams.delete("lang");else u.searchParams.set("lang",lang);history.replaceState({}, "",u);localStorage.setItem("zearo-lang",lang)}
+document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>setLanguage(b.dataset.lang)));
+document.getElementById("menuBtn").addEventListener("click",()=>document.getElementById("navlinks").classList.toggle("open"));
+document.querySelectorAll("#navlinks a").forEach(a=>a.addEventListener("click",()=>document.getElementById("navlinks").classList.remove("open")));
+document.getElementById("leadForm").addEventListener("submit",e=>{e.preventDefault();const f=e.currentTarget;if(!f.reportValidity())return;const lang=document.documentElement.lang;const d=translations[lang];const labels={fullname:d.f_name,company:d.f_company,email:d.f_email,phone:d.f_phone,area:d.f_area,need:d.f_need};const vals=new FormData(f);const lines=Object.keys(labels).map(k=>labels[k]+": "+(vals.get(k)||"—"));const subject=encodeURIComponent("ZEARO — "+(vals.get("company")||"Business enquiry"));const body=encodeURIComponent(lines.join("\n"));document.getElementById("formStatus").textContent=lang==="en"?"Your email app will open. Please review and send the message.":lang==="ar"?"سيُفتح تطبيق البريد. يرجى مراجعة الرسالة وإرسالها.":"برنامه ایمیل باز می‌شود؛ لطفاً پیام را بررسی و ارسال کنید.";location.href="mailto:ai@zearo.ir?subject="+subject+"&body="+body});
+document.getElementById("year").textContent=new Date().getFullYear();
+const params=new URLSearchParams(location.search);const preferred=params.get("lang")||localStorage.getItem("zearo-lang")||"fa";setLanguage(["fa","en","ar"].includes(preferred)?preferred:"fa");
+</script>
+</body></html>
